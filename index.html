@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajbi Hayat — Digital Imaging Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0a0a0c; color: #f4f4f5; font-family: 'Inter', system-ui, sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); }
+    .compare-container { position: relative; overflow: hidden; border-radius: 16px; cursor: ew-resize; }
+    .compare-overlay { position: absolute; top: 0; left: 0; height: 100%; width: 50%; overflow: hidden; border-right: 2px solid #22d3ee; }
+    .slider-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background: #22d3ee; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold; box-shadow: 0 0 15px rgba(34,211,238,0.6); pointer-events: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-black">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="font-bold text-lg tracking-wide">
+        AJBI <span class="text-cyan-400">HAYAT</span>
+      </div>
+      <nav class="flex items-center gap-6 text-sm text-zinc-300">
+        <a href="#work" class="hover:text-cyan-400 transition">Case Studies</a>
+        <a href="#compare" class="hover:text-cyan-400 transition">Before / After</a>
+        <a href="#methodology" class="hover:text-cyan-400 transition">Methodology</a>
+        <a href="https://github.com/ajbihayat1-crypto" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/ajbi-hayat-499115231" target="_blank" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-black font-medium hover:bg-cyan-400 transition">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-6 pt-20 pb-16">
+    <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-medium mb-6">
+      Digital Imaging • Color Science • AI Visual Evaluation
+    </div>
+    <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight max-w-4xl">
+      Precision <span class="text-cyan-400">Digital Imaging</span> & Visual Quality Engineering
+    </h1>
+    <p class="text-zinc-400 text-lg mt-6 max-w-2xl leading-relaxed">
+      Chattogram, Bangladesh — BSBA & AI student focused on color calibration, HDR reconstruction, AI-assisted visual restoration, commercial retouching, and automated image quality evaluation.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-8">
+      <span class="px-4 py-2 rounded-xl glass text-sm text-zinc-200">Color Grading & LUT Calibration</span>
+      <span class="px-4 py-2 rounded-xl glass text-sm text-zinc-200">HDR & Dynamic Range</span>
+      <span class="px-4 py-2 rounded-xl glass text-sm text-zinc-200">AI Inpainting & Restoration</span>
+      <span class="px-4 py-2 rounded-xl glass text-sm text-zinc-200">Visual Quality Annotation</span>
+    </div>
+  </section>
+
+  <!-- Interactive Before/After Slider -->
+  <section id="compare" class="max-w-6xl mx-auto px-6 py-12">
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold">Interactive Calibration Showcase</h2>
+      <p class="text-zinc-400 text-sm mt-1">স্লাইডারটি ডানে-বামে ড্র্যাগ করে Raw (Unprocessed) এবং Graded/Calibrated আউটপুটের পার্থক্য দেখুন।</p>
+    </div>
+    <div class="compare-container w-full h-[380px] md:h-[460px] glass" id="sliderBox">
+      <!-- After (Graded) -->
+      <div class="absolute inset-0 flex items-end justify-end p-6" style="background: linear-gradient(135deg, #0f172a 0%, #0e7490 45%, #10b981 100%);">
+        <div class="text-right">
+          <span class="px-3 py-1 rounded bg-black/60 text-cyan-300 text-xs font-semibold">AFTER: Calibrated DCI-P3 • High Contrast</span>
+        </div>
+      </div>
+      <!-- Before (Raw) -->
+      <div class="compare-overlay" id="overlay">
+        <div class="w-full h-full flex items-end justify-start p-6" style="width: 100vw; max-width: 1152px; background: linear-gradient(135deg, #3f3f46 0%, #52525b 50%, #71717a 100%); filter: grayscale(65%) contrast(0.75);">
+          <span class="px-3 py-1 rounded bg-black/60 text-zinc-200 text-xs font-semibold">BEFORE: Raw Log Profile • Low Contrast</span>
+        </div>
+      </div>
+      <div class="slider-handle" id="handle">↔</div>
+    </div>
+  </section>
+
+  <!-- Portfolio Case Studies -->
+  <section id="work" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <h2 class="text-3xl font-bold">Digital Imaging Case Studies</h2>
+        <p class="text-zinc-400 mt-1">Technical imaging workflows, calibration specs, and visual QA documentation.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col">
+        <div class="h-44 flex items-end p-4" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+          <span class="text-xs px-2.5 py-1 rounded bg-black/50 text-cyan-300">sRGB / DCI-P3</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-semibold text-lg">Cinematic Color Grading & Tone Mapping</h3>
+          <p class="text-zinc-400 text-sm mt-2 flex-1">Balanced highlight roll-off, neutral mid-tone skin calibration, and LUT-based shadow recovery for commercial frames.</p>
+          <div class="mt-4 pt-4 border-t border-white/10 text-xs text-zinc-400 flex justify-between">
+            <span>4K (3840×2160)</span>
+            <span class="text-cyan-400">16-bit TIFF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col">
+        <div class="h-44 flex items-end p-4" style="background: linear-gradient(135deg, #1e1b4b, #312e81, #06b6d4);">
+          <span class="text-xs px-2.5 py-1 rounded bg-black/50 text-cyan-300">HDR Reconstruction</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-semibold text-lg">Architectural Lighting & Dynamic Range</h3>
+          <p class="text-zinc-400 text-sm mt-2 flex-1">Merged multi-exposure brackets to preserve exterior sky detail while eliminating indoor shadow clipping.</p>
+          <div class="mt-4 pt-4 border-t border-white/10 text-xs text-zinc-400 flex justify-between">
+            <span>+14 Stops DR</span>
+            <span class="text-cyan-400">Exposure Fusion</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col">
+        <div class="h-44 flex items-end p-4" style="background: linear-gradient(135deg, #111827, #064e3b, #10b981);">
+          <span class="text-xs px-2.5 py-1 rounded bg-black/50 text-emerald-300">Commercial Retouch</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-semibold text-lg">Product Surface & Specular Cleanup</h3>
+          <p class="text-zinc-400 text-sm mt-2 flex-1">Frequency separation retouching, dust/reflection removal, and packaging color fidelity matching for e-commerce.</p>
+          <div class="mt-4 pt-4 border-t border-white/10 text-xs text-zinc-400 flex justify-between">
+            <span>Color Delta E &lt; 1.5</span>
+            <span class="text-emerald-400">E-Commerce QA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col">
+        <div class="h-44 flex items-end p-4" style="background: linear-gradient(135deg, #27272a, #3f3f46, #0ea5e9);">
+          <span class="text-xs px-2.5 py-1 rounded bg-black/50 text-sky-300">AI Restoration</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-semibold text-lg">Visual Restoration & Denoising</h3>
+          <p class="text-zinc-400 text-sm mt-2 flex-1">Low-light luminance/chroma noise reduction and artifact cleanup while preserving natural micro-texture.</p>
+          <div class="mt-4 pt-4 border-t border-white/10 text-xs text-zinc-400 flex justify-between">
+            <span>PSNR Optimized</span>
+            <span class="text-sky-400">Artifact Free</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col">
+        <div class="h-44 flex items-end p-4" style="background: linear-gradient(135deg, #3b0764, #6d28d9, #06b6d4);">
+          <span class="text-xs px-2.5 py-1 rounded bg-black/50 text-purple-300">Generative AI</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-semibold text-lg">Generative Inpainting & Synthesis</h3>
+          <p class="text-zinc-400 text-sm mt-2 flex-1">Prompt-driven object replacement, seamless lighting harmonization, and AI-artifact inspection for realistic outputs.</p>
+          <div class="mt-4 pt-4 border-t border-white/10 text-xs text-zinc-400 flex justify-between">
+            <span>Edge Blending</span>
+            <span class="text-purple-400">AI Evaluation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col">
+        <div class="h-44 flex items-end p-4" style="background: linear-gradient(135deg, #09090b, #1e293b, #14b8a6);">
+          <span class="text-xs px-2.5 py-1 rounded bg-black/50 text-teal-300">Optical Calibration</span>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="font-semibold text-lg">Macro Texture & Sharpness Calibration</h3>
+          <p class="text-zinc-400 text-sm mt-2 flex-1">Chromatic aberration correction, lens distortion profiling, and depth-of-field edge refinement.</p>
+          <div class="mt-4 pt-4 border-t border-white/10 text-xs text-zinc-400 flex justify-between">
+            <span>Edge Acutance</span>
+            <span class="text-teal-400">Zero Haloing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Methodology -->
+  <section id="methodology" class="max-w-6xl mx-auto px-6 py-12">
+    <div class="glass rounded-2xl p-8 md:p-10">
+      <h2 class="text-2xl font-bold mb-6">Quality Evaluation Standards</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-zinc-300">
+        <div>
+          <h4 class="font-semibold text-cyan-400 mb-2">1. Color & Exposure Accuracy</h4>
+          <p class="text-zinc-400">Consistent white balance, histogram integrity without highlight blowout, and accurate skin/material tones.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-cyan-400 mb-2">2. Artifact & AI Defect Detection</h4>
+          <p class="text-zinc-400">Systematic review for warping, banding, unnatural bokeh, aliasing, and compression degradation.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-cyan-400 mb-2">3. Spatial & Lighting Consistency</h4>
+          <p class="text-zinc-400">Checking shadow directionality, perspective alignment, and realistic specular reflections across composites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-6 py-10 border-t border-white/10 text-sm text-zinc-500 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div>© 2026 Ajbi Hayat • Digital Imaging Portfolio</div>
+    <div class="flex gap-6">
+      <a href="https://github.com/ajbihayat1-crypto" target="_blank" class="hover:text-white transition">GitHub</a>
+      <a href="https://www.linkedin.com/in/ajbi-hayat-499115231" target="_blank" class="hover:text-white transition">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    const box = document.getElementById('sliderBox');
+    const overlay = document.getElementById('overlay');
+    const handle = document.getElementById('handle');
+    let isDragging = false;
+
+    const moveSlider = (clientX) => {
+      const rect = box.getBoundingClientRect();
+      let x = clientX - rect.left;
+      if (x < 0) x = 0;
+      if (x > rect.width) x = rect.width;
+      const percent = (x / rect.width) * 100;
+      overlay.style.width = percent + '%';
+      handle.style.left = percent + '%';
+    };
+
+    box.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+
+    box.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); });
+    window.addEventListener('touchend', () => { isDragging = false; });
+    window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); });
+  </script>
+</body>
+</html>
